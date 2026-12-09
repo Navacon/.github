@@ -1,0 +1,14 @@
+# Who is asked to review each part of this repo.
+# The last matching line wins. Teams must exist and have Write access to the repo.
+# Copy to .github/CODEOWNERS in the new repo.
+
+# Everything: the developers team.
+*                       @Navacon/developers
+
+# Later, when a second developer joins and "Require review from Code Owners" is turned on,
+# the release path needs an owner's review. Uncomment and create the team first.
+# /.github/             @Navacon/release-managers
+# /infra/               @Navacon/release-managers
+# /db/migrations/       @Navacon/release-managers
+# /package.json         @Navacon/release-managers
+# /package-lock.json    @Navacon/release-managers

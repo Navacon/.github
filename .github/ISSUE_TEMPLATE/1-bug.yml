@@ -1,0 +1,54 @@
+name: Bug
+description: Something in the app is wrong or broken.
+type: Bug
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't paste passwords, keys, or real invoice, receipt or personal data. Describe it instead (for example "the invoice from the fuel supplier dated March 3").
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Module and page, or the web address without any personal details.
+      placeholder: "Finance › Approvals"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw. Screenshots help; blur any personal or money details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+  - type: dropdown
+    id: impact
+    attributes:
+      label: How bad is it
+      options:
+        - People can't do their work
+        - There is a workaround
+        - Looks wrong but works
+      default: 1
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When (date and time, Toronto)
+      placeholder: "2027-03-04 09:15"

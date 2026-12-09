@@ -1,0 +1,22 @@
+# Copy to .github/release.yml. When a release is drafted with "Generate release notes",
+# merged pull requests are sorted into these sections by their labels.
+changelog:
+  exclude:
+    labels: ["skip-changelog"]
+  categories:
+    - title: "Needs attention (breaking or risky)"
+      labels: ["breaking"]
+    - title: "New and changed"
+      labels: ["enhancement"]
+    - title: "Fixes"
+      labels: ["bug"]
+    - title: "Database changes"
+      labels: ["migration"]
+    - title: "Infrastructure"
+      labels: ["infra"]
+    - title: "Dependencies"
+      labels: ["dependencies"]
+    - title: "Documentation"
+      labels: ["documentation"]
+    - title: "Other"
+      labels: ["*"]

@@ -1,0 +1,39 @@
+name: Change request
+description: Something new, or a change to how something works.
+type: Feature
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem first, then the idea. A clear problem often has a simpler fix than the first idea.
+  - type: input
+    id: who
+    attributes:
+      label: Who is it for
+      description: A role or team, not a person's name.
+      placeholder: "Office admin, division managers, mechanics"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem today
+      description: What is slow, repeated, error-prone or impossible now? Include rough numbers if you have them (how often, how long).
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What good would look like
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      placeholder: "Finance, Fleet, Safety, Sales and estimates, Projects, Operations, HR"
+  - type: textarea
+    id: why-now
+    attributes:
+      label: Why now, or a date it is needed by

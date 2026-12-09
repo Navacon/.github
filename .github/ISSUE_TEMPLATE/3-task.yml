@@ -1,0 +1,23 @@
+name: Task
+description: Internal work for the software team (setup, infrastructure, docs, clean-up).
+type: Task
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What to do
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: A check someone else could do to confirm it is finished.
+      placeholder: "The runbook is merged and was followed once on staging."
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: Related issues, pull requests or decision records.

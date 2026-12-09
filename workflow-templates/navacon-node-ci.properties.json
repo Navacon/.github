@@ -1,0 +1,6 @@
+{
+  "name": "Navacon Node CI",
+  "description": "Install, lint, type-check and test a Node.js repo. Actions pinned to SHAs, read-only token, 15-minute limit.",
+  "categories": ["JavaScript", "TypeScript"],
+  "filePatterns": ["package.json$"]
+}

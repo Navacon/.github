@@ -1,0 +1,61 @@
+# Copy to .github/dependabot.yml. Delete the blocks for ecosystems the repo doesn't use.
+# Security updates are separate: they come as soon as there is an alert and ignore the cooldown.
+version: 2
+updates:
+  # The app's npm packages
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7          # wait a week before taking a brand-new version
+    groups:
+      npm-minor-and-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "deps"
+
+  # The pinned SHAs in .github/workflows/
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "ci"
+
+  # Terraform providers and modules under infra/
+  - package-ecosystem: "terraform"
+    directories:
+      - "/infra/envs/*"
+      - "/infra/modules/*"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      terraform:
+        patterns: ["*"]
+    labels: ["dependencies", "infra"]
+    commit-message:
+      prefix: "infra"
+
+  # The base image in the Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "deps"

@@ -1,0 +1,40 @@
+# Navacon starter CI for a Node.js repo: install, lint, type-check, test.
+# Follows the org's Actions rules:
+#   - every action is pinned to a full commit SHA (the org requires it); Dependabot keeps the SHAs current
+#   - the workflow token is read-only
+#   - a time limit on every job, so a stuck job can't use up the free Actions minutes
+# Needs a `.nvmrc` file in the repo with the Node version (for example `26`).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [ $default-branch ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # --ignore-scripts: packages can't run install scripts on the runner
+      - run: npm ci --ignore-scripts
+
+      - run: npm run lint --if-present
+      - run: npm run typecheck --if-present
+      - run: npm test --if-present
